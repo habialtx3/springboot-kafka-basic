@@ -2,6 +2,31 @@ spring:
   application:
     name: springboot-apache-kafka
 
-kafka:
-  consumer:
-    auto-offset-reset: earliest
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: password
+    url: jdbc:mysql://localhost:3306/kafka-springboot-basic
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      minimum-idle: 10
+      maximum-pool-size: 50
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+  kafka:
+    # Direkomendasikan tambahkan ini agar Spring tahu pasti alamat server Kafkamu
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: grup-1
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        spring.json.trusted.packages: "dev.habialtx3.springboot_apache_kafka.model"
