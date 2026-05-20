@@ -13,9 +13,9 @@ public class SpringbootConsumer1 {
         SpringApplication.run(SpringbootConsumer1.class, args);
     }
 
-    @KafkaListener(topics = "greetings", groupId = "demo-consumer-1", properties = {"auto.offset.reset = earliest"})
+    @KafkaListener(topics = "product-created", groupId = "grup-1", properties = {"auto.offset.reset=earliest"})
     public void listen(String message) {
-        System.out.println("Received message");
+        System.out.println("Received message:\n" + message);
     }
 
 }

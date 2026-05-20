@@ -21,22 +21,13 @@ public class SpringbootApacheKafkaApplication {
 	//admin client use create if not exist cal.
 	//	the broker just shrugs and move on
 	@Bean
-	NewTopic greetings() {
-		return TopicBuilder.name("greetings")
+	NewTopic productCreatedTopic() {
+		return TopicBuilder.name("product-created")
 				.partitions(2)
 				.replicas(3)
 				.build();
 	}
 
-	@Bean
-	ApplicationRunner runner(KafkaTemplate<String, String> template) {
-		return  args-> template.send("greetings", "Hello, bambangg!");
-	}
-
-	@KafkaListener(topics = "greetings", groupId = "demo", properties = {"auto.offset.reset = earliest"})
-	public  void listen(String message) {
-		System.out.println("Received message : " + message);
-	}
 
 
 }
